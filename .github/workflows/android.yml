@@ -40,10 +40,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" out/kasirta.apk \
-            --repo "$GITHUB_REPOSITORY" \
-            --title "KASIRTA $GITHUB_REF_NAME" \
-            --notes "APK siap pasang untuk Android 8.0 ke atas. Unduh kasirta.apk di bawah, lalu izinkan pemasangan dari sumber tidak dikenal."
+          # Rilis mungkin sudah dibuat dari halaman Releases; kalau begitu cukup unggah APK-nya.
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" out/kasirta.apk --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$GITHUB_REF_NAME" out/kasirta.apk \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "KASIRTA $GITHUB_REF_NAME" \
+              --notes "APK siap pasang untuk Android 8.0 ke atas. Unduh kasirta.apk di bawah, lalu izinkan pemasangan dari sumber tidak dikenal."
+          fi
 
       - uses: actions/upload-artifact@v4
         with:
