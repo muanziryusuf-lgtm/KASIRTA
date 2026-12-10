@@ -37,7 +37,9 @@ class AlurKasirTest {
 
     private fun click(text: String) {
         rule.waitForIdle()
-        rule.onNode(hasText(text) and hasClickAction()).performScrollTo().performClick()
+        val node = rule.onNode(hasText(text) and hasClickAction())
+        runCatching { node.performScrollTo() } // tidak semua tombol ada di dalam area gulir
+        node.performClick()
         rule.waitForIdle()
     }
 
