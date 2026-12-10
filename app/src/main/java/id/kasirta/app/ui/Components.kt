@@ -34,6 +34,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.TextFieldValue
@@ -85,11 +86,12 @@ fun PrimaryButton(
         onClick = onClick, enabled = enabled,
         modifier = modifier.height(height.dp),
         shape = RoundedCornerShape(16.dp),
+        contentPadding = PaddingValues(horizontal = 10.dp),
         colors = ButtonDefaults.buttonColors(
             containerColor = container, contentColor = content,
             disabledContainerColor = Color(0xFFD5D9D2), disabledContentColor = K.Redup,
         ),
-    ) { Text(text, fontWeight = FontWeight.Bold, fontSize = 16.sp) }
+    ) { Text(text, fontWeight = FontWeight.Bold, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis) }
 }
 
 @Composable

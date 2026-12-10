@@ -105,7 +105,7 @@ fun App(vm: AppViewModel) {
             }
             if (showNav) BottomNav(vm, screen)
         }
-        SnackbarHost(snack, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 56.dp))
+        SnackbarHost(snack, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 96.dp))
     }
 }
 

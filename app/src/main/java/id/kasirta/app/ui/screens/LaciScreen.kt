@@ -118,7 +118,8 @@ fun LaciScreen(vm: AppViewModel) {
                     OutlinedButton(
                         onClick = { showKas = true }, modifier = Modifier.weight(1f).height(44.dp),
                         shape = RoundedCornerShape(12.dp), border = BorderStroke(1.5.dp, Color(0xFF4C5E57)),
-                    ) { Text("Kas keluar / masuk", color = K.KepalaTeks, fontWeight = FontWeight.SemiBold, fontSize = 14.sp) }
+                        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp),
+                    ) { Text("Kas keluar/masuk", color = K.KepalaTeks, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis) }
                     PrimaryButton(
                         "Tutup shift", { vm.go(Screen.TutupShift) }, Modifier.weight(1f),
                         container = K.KepalaTeks, content = K.Tinta, height = 44,
@@ -143,7 +144,7 @@ fun LaciScreen(vm: AppViewModel) {
                     Icon(Icons.Filled.Add, null, tint = K.Kunyit)
                 }
                 Column(Modifier.weight(1f)) {
-                    Text("Mulai transaksi", fontFamily = Bricolage, fontWeight = FontWeight.ExtraBold, fontSize = 20.sp, color = K.Tinta)
+                    Text("Mulai transaksi", fontFamily = Bricolage, fontWeight = FontWeight.ExtraBold, fontSize = 20.sp, color = K.Tinta, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text("Tunai · QRIS", fontSize = 12.sp, fontWeight = FontWeight.Medium, color = K.Tinta)
                 }
                 Icon(Icons.AutoMirrored.Filled.ArrowForward, null, tint = K.Tinta)
@@ -274,7 +275,7 @@ private fun Chip(text: String, dot: Color? = null) {
 @Composable
 private fun Stat(label: String, value: String, color: Color, modifier: Modifier) {
     Column(modifier.background(K.Panel).padding(horizontal = 12.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-        Text(label, color = K.KepalaSub, fontSize = 11.sp)
+        Text(label, color = K.KepalaSub, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         Text(value, color = color, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
     }
 }
