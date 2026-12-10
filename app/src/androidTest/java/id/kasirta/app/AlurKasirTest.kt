@@ -51,26 +51,26 @@ class AlurKasirTest {
         waitText("Es teh manis")
         click("Es teh manis")
         click("Es teh manis")
-        click("Nasi goreng")
+        click("Air mineral 600 ml")
         shot("02-kasir")
 
         click("Bayar")
         waitText("Kembalian")
         click("50.000")
-        waitText("Rp25.000")
+        waitText("Rp36.000")
         shot("03-bayar")
 
         click("Selesai")
-        waitText("Kembalian Rp25.000")
+        waitText("Kembalian Rp36.000")
         shot("04-struk")
 
         rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
-        waitText("Rp225.000")
+        waitText("Rp214.000")
         shot("05-laci-setelah-jual")
 
         click("Tutup shift")
         waitText("Koin & pecahan lain (total)")
-        rule.onNodeWithText("Koin & pecahan lain (total)").performTextInput("225000")
+        rule.onNodeWithText("Koin & pecahan lain (total)").performTextInput("214000")
         click("Lihat rekap")
         waitText("Pas")
         shot("06-rekap")
