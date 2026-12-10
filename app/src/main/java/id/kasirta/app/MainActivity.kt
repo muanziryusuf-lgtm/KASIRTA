@@ -2,6 +2,8 @@ package id.kasirta.app
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
@@ -60,6 +62,10 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.light(0xFFECEEE8.toInt(), 0xFF14201C.toInt()),
+        )
         setContent {
             KasirtaTheme { App(vm) }
         }
@@ -83,7 +89,7 @@ fun App(vm: AppViewModel) {
     val showNav = screen in listOf(Screen.Laci, Screen.Riwayat, Screen.Produk, Screen.Setelan)
 
     Box(Modifier.fillMaxSize().background(K.Kertas)) {
-        Column(Modifier.fillMaxSize().background(K.Tinta).statusBarsPadding().background(K.Kertas).imePadding()) {
+        Column(Modifier.fillMaxSize().background(K.Tinta).statusBarsPadding().background(K.Kertas).navigationBarsPadding().imePadding()) {
             Box(Modifier.weight(1f).fillMaxWidth()) {
                 when (screen) {
                     Screen.Laci -> LaciScreen(vm)
@@ -99,14 +105,14 @@ fun App(vm: AppViewModel) {
             }
             if (showNav) BottomNav(vm, screen)
         }
-        SnackbarHost(snack, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 90.dp))
+        SnackbarHost(snack, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 56.dp))
     }
 }
 
 @Composable
 private fun BottomNav(vm: AppViewModel, current: Screen) {
     Row(
-        Modifier.fillMaxWidth().background(K.Kertas).navigationBarsPadding()
+        Modifier.fillMaxWidth().background(K.Kertas)
             .padding(start = 12.dp, end = 12.dp, bottom = 12.dp, top = 4.dp)
             .clip(RoundedCornerShape(22.dp)).background(K.Tinta).height(68.dp).padding(horizontal = 6.dp),
         horizontalArrangement = Arrangement.SpaceAround,
