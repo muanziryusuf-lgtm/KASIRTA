@@ -3,12 +3,15 @@ name: Build APK
 on:
   push:
     branches: [main, "claude/**"]
+    tags: ["v*"]
   pull_request:
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -31,6 +34,21 @@ jobs:
           mkdir -p out
           cp app/build/outputs/apk/debug/app-debug.apk out/kasirta-debug.apk
           cp app/build/outputs/apk/release/app-release.apk out/kasirta.apk
+
+      - name: Terbitkan GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Rilis mungkin sudah dibuat dari halaman Releases; kalau begitu cukup unggah APK-nya.
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" out/kasirta.apk --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$GITHUB_REF_NAME" out/kasirta.apk \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "KASIRTA $GITHUB_REF_NAME" \
+              --notes "APK siap pasang untuk Android 8.0 ke atas. Unduh kasirta.apk di bawah, lalu izinkan pemasangan dari sumber tidak dikenal."
+          fi
 
       - uses: actions/upload-artifact@v4
         with:
