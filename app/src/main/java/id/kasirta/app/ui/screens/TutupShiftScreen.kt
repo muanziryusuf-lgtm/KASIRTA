@@ -115,7 +115,7 @@ fun TutupShiftScreen(vm: AppViewModel) {
                             Line("Modal awal", Money.rp(s.openingCash))
                             Line("Penjualan tunai", "+" + Money.plain(s.cashSales))
                             Line("Kas masuk", "+" + Money.plain(s.cashIn))
-                            Line("Kas keluar", "−" + Money.plain(s.cashOut))
+                            Line("Kas keluar", (if (s.cashOut > 0) "−" else "") + Money.plain(s.cashOut))
                             Line("Seharusnya", Money.rp(s.expectedCash), bold = true)
                             Line("Terhitung", Money.rp(counted), bold = true)
                             Row(

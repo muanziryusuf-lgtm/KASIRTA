@@ -112,7 +112,7 @@ fun LaciScreen(vm: AppViewModel) {
                 ) {
                     Stat("Modal awal", Money.plain(s?.openingCash ?: 0), K.KepalaTeks, Modifier.weight(1f))
                     Stat("Tunai masuk", "+" + Money.plain((s?.cashSales ?: 0) + (s?.cashIn ?: 0)), K.Hijau, Modifier.weight(1f))
-                    Stat("Kas keluar", "−" + Money.plain(s?.cashOut ?: 0), K.Merah, Modifier.weight(1f))
+                    Stat("Kas keluar", (if ((s?.cashOut ?: 0L) > 0L) "−" else "") + Money.plain(s?.cashOut ?: 0), K.Merah, Modifier.weight(1f))
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     OutlinedButton(

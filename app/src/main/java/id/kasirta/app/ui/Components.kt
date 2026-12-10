@@ -96,7 +96,7 @@ fun PrimaryButton(
 
 @Composable
 fun SecondaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
-    PrimaryButton(text, onClick, modifier, enabled, container = K.Putih, content = K.Tinta, height = 52)
+    PrimaryButton(text, onClick, modifier, enabled, container = K.Isi, content = K.Tinta, height = 52)
 }
 
 /** Kolom isian nominal rupiah dengan pemisah ribuan otomatis. */
