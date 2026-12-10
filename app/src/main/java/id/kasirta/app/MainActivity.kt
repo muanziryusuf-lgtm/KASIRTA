@@ -105,7 +105,8 @@ fun App(vm: AppViewModel) {
             }
             if (showNav) BottomNav(vm, screen)
         }
-        SnackbarHost(snack, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 96.dp))
+        // Di atas: menutupi judul sebentar, bukan tombol aksi utama di bawah.
+        SnackbarHost(snack, Modifier.align(Alignment.TopCenter).statusBarsPadding())
     }
 }
 
