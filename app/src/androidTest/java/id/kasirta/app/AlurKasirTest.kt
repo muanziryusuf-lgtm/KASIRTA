@@ -10,6 +10,8 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.test.espresso.Espresso
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Rule
@@ -33,16 +35,30 @@ class AlurKasirTest {
         File(dir, "$name.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
-    private fun click(text: String) = rule.onNode(hasText(text) and hasClickAction()).performClick()
+    private fun click(text: String) {
+        rule.waitForIdle()
+        rule.onNode(hasText(text) and hasClickAction()).performScrollTo().performClick()
+        rule.waitForIdle()
+    }
 
     private fun waitText(text: String, substring: Boolean = false) =
         rule.waitUntilAtLeastOneExists(hasText(text, substring = substring), timeoutMillis = 10_000)
 
     @Test fun jualTunaiSampaiTutupShift() {
+        try {
+            alur()
+        } catch (t: Throwable) {
+            runCatching { shot("zz-gagal") }
+            throw t
+        }
+    }
+
+    private fun alur() {
         waitText("Buka shift")
         shot("00-buka-shift")
         rule.onNodeWithText("Nama kasir").performTextInput("Rina")
         rule.onNodeWithText("Modal awal").performTextInput("200000")
+        Espresso.closeSoftKeyboard()
         click("Buka shift")
         waitText("Isi laci kas seharusnya")
         shot("01-laci")
@@ -71,6 +87,7 @@ class AlurKasirTest {
         click("Tutup shift")
         waitText("Koin & pecahan lain (total)")
         rule.onNodeWithText("Koin & pecahan lain (total)").performTextInput("214000")
+        Espresso.closeSoftKeyboard()
         click("Lihat rekap")
         waitText("Pas")
         shot("06-rekap")

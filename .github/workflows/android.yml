@@ -65,8 +65,12 @@ jobs:
           target: google_apis
           disable-animations: true
           script: |
-            ./gradlew --no-daemon connectedDebugAndroidTest -Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true || (mkdir -p shots && adb logcat -d > shots/logcat.txt; exit 1)
-            mkdir -p shots && adb exec-out run-as id.kasirta.app tar c files/shots > shots/shots.tar && (cd shots && tar xf shots.tar && rm shots.tar)
+            mkdir -p shots
+            ./gradlew --no-daemon connectedDebugAndroidTest -Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true || touch shots/GAGAL
+            adb exec-out run-as id.kasirta.app tar c files/shots > shots/shots.tar || true
+            cd shots && tar xf shots.tar; rm -f shots.tar; cd ..
+            adb logcat -d > shots/logcat.txt || true
+            test ! -f shots/GAGAL
 
       - uses: actions/upload-artifact@v4
         if: always()
