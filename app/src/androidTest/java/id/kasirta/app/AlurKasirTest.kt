@@ -11,7 +11,6 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
-import androidx.test.espresso.Espresso
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Rule
@@ -60,7 +59,6 @@ class AlurKasirTest {
         shot("00-buka-shift")
         rule.onNodeWithText("Nama kasir").performTextInput("Rina")
         rule.onNodeWithText("Modal awal").performTextInput("200000")
-        Espresso.closeSoftKeyboard()
         click("Buka shift")
         waitText("Isi laci kas seharusnya")
         shot("01-laci")
@@ -89,7 +87,6 @@ class AlurKasirTest {
         click("Tutup shift")
         waitText("Koin & pecahan lain (total)")
         rule.onNodeWithText("Koin & pecahan lain (total)").performTextInput("214000")
-        Espresso.closeSoftKeyboard()
         click("Lihat rekap")
         waitText("Pas")
         shot("06-rekap")
