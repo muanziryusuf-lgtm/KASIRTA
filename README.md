@@ -4,7 +4,7 @@ Aplikasi Biling, Kasir, Top Up, Dll — aplikasi kasir (POS) untuk UMKM Indonesi
 
 ## Unduh APK
 
-Setiap push membangun APK lewat GitHub Actions. Buka tab **Actions** → run terbaru **Build APK** → bagian *Artifacts* → unduh `kasirta-apk` (zip berisi `kasirta.apk`). Pasang di HP Android 8.0 ke atas (izinkan "pasang dari sumber tidak dikenal").
+Cara termudah dari HP: buka halaman **Releases** repo ini dan unduh `kasirta.apk` dari rilis terbaru. Selain itu, setiap push membangun APK lewat GitHub Actions: buka tab **Actions** → run terbaru **Build APK** → bagian *Artifacts* → unduh `kasirta-apk` (zip berisi `kasirta.apk`). Pasang di HP Android 8.0 ke atas (izinkan "pasang dari sumber tidak dikenal").
 
 ## Yang sudah ada (MVP)
 
