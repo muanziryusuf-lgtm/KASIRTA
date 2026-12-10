@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.Kasirta" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#14201C</item>
+        <item name="android:navigationBarColor">#ECEEE8</item>
+        <item name="android:windowBackground">@color/kertas</item>
+    </style>
+</resources>
